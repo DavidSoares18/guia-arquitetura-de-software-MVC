@@ -50,7 +50,7 @@ Funciona, mas o custo cresce junto com o sistema. A função de venda passa a co
 
 ### Um evento é um fato
 
-Um evento descreve algo que **já aconteceu**, por isso é nomeado no passado: `PedidoCriado`, `PagamentoAprovado`. Isso o diferencia de um comando, como `EnviarEmail`, que é uma ordem dirigida a alguém e espera que esse alguém a cumpra. Hohpe e Woolf tratam os dois como tipos diferentes de mensagem [@hohpe2003enterprise, cap. 5], e Fowler aponta que usar um evento como comando disfarçado traz de volta o acoplamento que se queria evitar [@fowler2017event].
+Um evento descreve algo que **já aconteceu**, por isso é nomeado no passado: `PedidoCriado`, `PagamentoAprovado`. Já um comando, como `EnviarEmail`, é uma ordem dirigida a um destinatário específico [@hohpe2003enterprise, cap. 5]. Como observa Fowler, enviar um comando disfarçado de evento faz o acoplamento voltar: em vez de apenas anunciar o fato, a loja volta a ditar o que outro serviço precisa fazer [@fowler2017event].
 
 ### De onde veio a ideia
 
@@ -106,7 +106,7 @@ Um estilo se define tanto pelo que permite quanto pelo que proíbe. Em pub/sub, 
 2. **O evento carrega o que os assinantes precisam.** Se cada assinante tiver que chamar a loja de volta para buscar os dados do pedido, o acoplamento volta pela porta dos fundos. Fowler chama de *event-carried state transfer* a prática de colocar no evento os dados necessários [@fowler2017event].
 3. **O assinante não assume entrega única nem ordem.** Esta é a restrição mais fácil de esquecer, e o exemplo aplicado mostra o que acontece quando ela é ignorada.
 
-A terceira restrição vem das garantias que um broker consegue oferecer. Há três níveis: no máximo uma vez (pode perder), pelo menos uma vez (pode repetir) e exatamente uma vez. Os dois primeiros são os comuns; o terceiro exige coordenação extra entre broker e consumidor e custa caro [@kleppmann2017designing, cap. 11; @dobbelaere2017kafka]. Por isso é comum ficar com "pelo menos uma vez" e fazer o assinante tolerar repetições. A ordem também é limitada: o Kafka só garante ordem dentro de uma partição, e o RabbitMQ dentro de um canal [@dobbelaere2017kafka].
+A terceira restrição existe porque rede e processos falham no meio da entrega. Na loja, imagine que o broker envia `PedidoCriado` ao serviço de fidelidade: o serviço credita os pontos, mas a confirmação de volta ao broker se perde (por uma queda de rede ou reinício do processo). Sem saber se a entrega funcionou, o broker reenvia a mesma mensagem. É dessa limitação que nascem os três níveis de garantia de entrega: **no máximo uma vez** (não reenvia, então pode perder eventos), **pelo menos uma vez** (reenvia até receber confirmação, então pode repetir) e **exatamente uma vez** (evita perdas e repetições, mas exige coordenação extra entre broker e consumidor e custa caro) [@kleppmann2017designing, cap. 11; @dobbelaere2017kafka]. Na prática, o mais comum é adotar "pelo menos uma vez" e projetar o assinante para tolerar repetições. A ordem também tem limites: o Kafka só garante ordem dentro de uma partição, e o RabbitMQ dentro de um canal [@dobbelaere2017kafka].
 
 Os dois produtos também mostram que "broker" não é uma coisa só. No RabbitMQ, a mensagem fica numa fila e é apagada quando o consumidor confirma o recebimento. No Kafka, os eventos são gravados num log que fica guardado por um período configurado, e cada consumidor lê a partir da posição em que parou, o que permite reprocessar eventos antigos [@dobbelaere2017kafka].
 
