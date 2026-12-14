@@ -39,8 +39,14 @@ autores:
 
 status: "em-revisao"
 data_criacao: "2026-11-17"
-ultima_revisao: "2026-11-17"
-revisado_por: []
+ultima_revisao: "2026-12-14"
+revisado_por:
+  - "Maria Letícia"
+  - "Pedro Xavier"
+  - "Ruan Henrique"
+  - "João Henrique"
+  - "Danniel Soares"
+  - "Caio Vinicius"
 
 competencias:
   - "Explicar o papel de evento, publicador, broker e assinante e as restrições que o estilo impõe a cada um"
@@ -49,8 +55,8 @@ competencias:
   - "Proteger assinantes contra entrega duplicada e fora de ordem com receptor idempotente e versão do evento"
   - "Avaliar os trade-offs do estilo em extensibilidade, tempo de resposta, consistência e rastreabilidade"
 nivel_bloom: ["compreender", "aplicar", "analisar", "avaliar"]
-pre_requisitos: ["cliente-servidor", "microsservicos"]
-topicos_relacionados: ["03-mvc", "microsservicos"]
+pre_requisitos: ["04-cliente-servidor", "05-microsservicos"]
+topicos_relacionados: ["03-mvc", "05-microsservicos"]
 palavras_chave:
   - "publish-subscribe"
   - "pub/sub"
@@ -93,7 +99,7 @@ formatos:
         notebook; faça perguntas que levem o aluno a chegar nela.
   slides:
     entregue: true
-    num_slides: 19
+    num_slides: 20
     arquivo: "slides.qmd"
   video:
     entregue: false
