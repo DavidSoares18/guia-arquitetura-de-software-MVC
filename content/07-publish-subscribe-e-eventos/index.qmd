@@ -78,6 +78,8 @@ flowchart LR
     B -. "mensagens que falharam<br/>várias vezes" .-> D[("dead letter")]
 ```
 
+A seta tracejada leva à **dead letter** (canal de mensagens mortas): o canal para onde o sistema de mensageria move as mensagens que não consegue ou não deve entregar, para que possam ser examinadas depois em vez de se perderem [@hohpe2003enterprise, cap. 4].
+
 ### Três formas de desacoplamento
 
 Eugster e coautores resumem o que pub/sub oferece em três dimensões [@eugster2003many]:
@@ -185,7 +187,7 @@ Alguns custos merecem mais explicação, porque não aparecem enquanto o sistema
 
 **Fluxo implícito.** Para saber o que acontece numa venda, já não basta ler `finalizar_pedido`. A sequência completa não está escrita em nenhum trecho de código e, muitas vezes, só pode ser reconstruída observando o sistema em execução [@fowler2017event]. Por isso registrar o que foi entregue a quem, como o `log` do broker do notebook, deixa de ser opcional.
 
-**Eventos viram contrato.** Depois que vários assinantes dependem do formato de `PedidoCriado`, mudar esse formato exige coordenação entre equipes. O problema é mais agudo quando os eventos ficam guardados por muito tempo, como em sistemas com *event sourcing*. Overeem e coautores entrevistaram 25 engenheiros sobre 19 sistemas desse tipo, e a evolução dos eventos apareceu entre os principais desafios relatados; as táticas encontradas incluem versionar os eventos e convertê-los para o formato novo no momento da leitura (*upcasting*) [@overeem2021empirical].
+**Eventos viram contrato.** Depois que vários assinantes dependem do formato de `PedidoCriado`, mudar esse formato exige coordenação entre equipes. O problema é mais agudo quando os eventos ficam guardados por muito tempo, como em sistemas com *event sourcing*, em que o estado da aplicação não é gravado diretamente, mas reconstruído a partir de um registro imutável de todos os eventos que aconteceram [@kleppmann2017designing, cap. 11]. Overeem e coautores entrevistaram 25 engenheiros sobre 19 sistemas desse tipo, e a evolução dos eventos apareceu entre os principais desafios relatados; as táticas encontradas incluem versionar os eventos e convertê-los para o formato novo no momento da leitura (*upcasting*) [@overeem2021empirical].
 
 **Mais uma peça para operar.** O broker precisa estar no ar, ter espaço para as filas e ser monitorado. Num sistema pequeno, esse custo pode ser maior do que o benefício.
 
