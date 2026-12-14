@@ -34,6 +34,26 @@ format:
   margin: -1px; padding: 0; border: 0;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
+/* Capa: os seis autores em linhas corridas e com fonte menor,
+   para não espremer os nomes nem passar por cima do rodapé. */
+#title-slide .quarto-title-authors {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 0.1em 1.2em; font-size: 0.55em; margin-top: 0.8em;
+}
+#title-slide .quarto-title-author { padding: 0; }
+#title-slide .quarto-title-author-name { white-space: nowrap; }
+/* Trade-offs: coluna "Por quê" mais larga, para a tabela caber inteira. */
+#trade-offs table { width: 100%; table-layout: fixed; font-size: 0.8em; }
+#trade-offs col:nth-child(1) { width: 24% !important; }
+#trade-offs col:nth-child(2) { width: 15% !important; }
+#trade-offs col:nth-child(3) { width: 61% !important; }
+#trade-offs td, #trade-offs th { padding: 0.2em 0.4em; line-height: 1.2; }
+/* Quando usar: as três listas em duas colunas, para caberem sem rolar. */
+.reveal .duas-colunas { column-count: 2; column-gap: 1.5em; font-size: 0.78em; }
+.reveal .duas-colunas p { break-after: avoid; margin: 0.6em 0 0.2em; }
+.reveal .duas-colunas p:first-child { margin-top: 0; }
+.reveal .duas-colunas ul { margin-top: 0; }
+.reveal .duas-colunas li { break-inside: avoid; margin-bottom: 0.15em; }
 </style>
 ```
 
@@ -163,16 +183,16 @@ Richards e Ford discutem essa mesma escolha entre requisição e evento [@richar
 ## Violação 1: entrega duplicada {.arte background-image="assets/slide-10-entrega-duplicada.jpg" background-size="contain" background-color="#0f3c78" aria-label="Sem proteção: a fidelidade credita 50 pontos, a confirmação ao broker se perde, o broker entrega de novo e o pedido de R$ 50 gera 100 pontos. Com receptor idempotente, o id já visto é ignorado e o pedido gera 50 pontos."}
 
 ::: {.notes}
-A correção é o *Idempotent Receiver* [@hohpe2003enterprise, cap. 10]: o assinante guarda os ids já tratados. O broker entregou duas vezes nos dois casos; quem resolveu foi o assinante. Números do notebook, seção 5.1.
+A correção é o *Idempotent Receiver* [@hohpe2003enterprise, cap. 10]: o assinante guarda os ids já tratados. O broker entregou duas vezes nos dois casos; quem resolveu foi o assinante. Números do notebook, seção 3.1.
 :::
 
 ## Violação 2: ordem trocada {.arte background-image="assets/slide-11-ordem-trocada.jpg" background-size="contain" background-color="#0f3c78" aria-label="PedidoCriado versão 1 falha e volta para o fim da fila, atrás de PedidoCancelado versão 2. Sem proteção, a tela mostra confirmado para um pedido cancelado. Com versão no evento, o painel ignora a versão 1 e mostra cancelado."}
 
 ::: {.notes}
-Nenhum dos dois defeitos existia na versão acoplada. A ordem de chegada continuou trocada; o painel só deixou de depender dela. Números do notebook, seção 5.2.
+Nenhum dos dois defeitos existia na versão acoplada. A ordem de chegada continuou trocada; o painel só deixou de depender dela. Números do notebook, seção 3.2.
 :::
 
-## Trade-offs {.smaller}
+## Trade-offs {.smaller .scrollable}
 
 {{< include _trade-offs.md >}}
 
@@ -189,7 +209,9 @@ Esta tabela vem do mesmo arquivo incluído no texto. Lembrar que Garlan e Shaw j
 
 ## Quando usar e quando evitar {.smaller .scrollable}
 
+::: {.duas-colunas}
 {{< include _quando-usar.md >}}
+:::
 
 ## Referências {.smaller .scrollable}
 
